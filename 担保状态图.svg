@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" width="820" height="390" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="820" height="390" fill="#FFFFFF" rx="16"/>
+  <text x="32" y="34" font-size="16" font-weight="700" fill="#0F172A">SAIG #13 互助单担保结算（沙盒）· 状态流转与资金清算图</text>
+  <text x="32" y="54" font-size="11.5" fill="#64748B">武汉市青年卡 · 豚豚校园互助中枢 ｜ 虚拟积分托管 · 单笔默认上限 50.00 元 · 全程复式记账 0.00 误差</text>
+
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <g transform="translate(26, 60)">
+    <!-- Happy path edges -->
+    <line x1="156" y1="138" x2="210" y2="138" stroke="#64748B" stroke-width="2" marker-end="url(#arr-slate)"/>
+    <text x="183" y="130" text-anchor="middle" font-size="10.5" fill="#475569">同学接单</text>
+
+    <line x1="346" y1="138" x2="400" y2="138" stroke="#64748B" stroke-width="2" marker-end="url(#arr-slate)"/>
+    <text x="373" y="130" text-anchor="middle" font-size="10.5" fill="#475569">标记送达</text>
+
+    <line x1="536" y1="138" x2="590" y2="138" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-emerald)"/>
+    <text x="563" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">确认放款</text>
+
+    <!-- Cancel & Timeout -->
+    <line x1="90" y1="110" x2="90" y2="68" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+    <text x="100" y="92" font-size="10" fill="#475569">无人接单取消</text>
+
+    <line x1="90" y1="166" x2="90" y2="212" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+    <text x="100" y="194" font-size="10" fill="#475569">超时未接单自动退回</text>
+
+    <!-- Dispute branches -->
+    <path d="M 280 166 L 280 192 L 352 192 L 352 212" fill="none" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+    <path d="M 470 166 L 470 192 L 412 192 L 412 212" fill="none" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+    <text x="382" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">任一方发起争议（暂停放款）</text>
+
+    <!-- Arbitration resolutions -->
+    <path d="M 456 232 L 498 232 L 498 209 L 530 209" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-violet)"/>
+    <path d="M 456 243 L 498 243 L 498 251 L 530 251" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-violet)"/>
+    <path d="M 456 254 L 498 254 L 498 293 L 530 293" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-violet)"/>
+    <rect x="464" y="209" width="44" height="15" rx="4" fill="#FFFFFF"/>
+    <text x="486" y="220" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6D28D9">人工仲裁</text>
+
+    <!-- Nodes -->
+    <rect x="24" y="16" width="132" height="48" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="90" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">发单取消退回</text>
+    <text x="90" y="53" text-anchor="middle" font-size="9.5" fill="#64748B">CANCELLED_REFUNDED</text>
+
+    <rect x="24" y="110" width="132" height="56" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+    <text x="90" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">下单冻结</text>
+    <text x="90" y="152" text-anchor="middle" font-size="9.5" fill="#78350F">FROZEN · 扣可用入托管池</text>
+
+    <rect x="24" y="216" width="132" height="52" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+    <text x="90" y="239" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">超时自动退回</text>
+    <text x="90" y="255" text-anchor="middle" font-size="9.5" fill="#64748B">TIMEOUT_REFUNDED</text>
+
+    <rect x="214" y="110" width="132" height="56" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+    <text x="280" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E40AF">已接单配送中</text>
+    <text x="280" y="152" text-anchor="middle" font-size="9.5" fill="#1D4ED8">ACCEPTED · 托管中</text>
+
+    <rect x="404" y="110" width="132" height="56" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.8"/>
+    <text x="470" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730A3">已送达待确认</text>
+    <text x="470" y="152" text-anchor="middle" font-size="9.5" fill="#4338CA">DELIVERED · 待验货</text>
+
+    <rect x="594" y="110" width="150" height="56" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+    <text x="669" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">确认收货放款</text>
+    <text x="669" y="152" text-anchor="middle" font-size="9.5" fill="#047857">SETTLED · 放款接单方</text>
+
+    <rect x="310" y="216" width="146" height="54" rx="10" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2"/>
+    <text x="383" y="239" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9F1239">争议转人工仲裁</text>
+    <text x="383" y="256" text-anchor="middle" font-size="9.5" fill="#BE123C">DISPUTED · 锁定托管金</text>
+
+    <rect x="534" y="192" width="210" height="34" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+    <text x="639" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B21B6">仲裁完结 · 全额退回发单方</text>
+
+    <rect x="534" y="234" width="210" height="34" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+    <text x="639" y="255" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B21B6">仲裁完结 · 全额放款接单方</text>
+
+    <rect x="534" y="276" width="210" height="34" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+    <text x="639" y="297" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B21B6">仲裁完结 · 按比例拆分结算</text>
+  </g>
+</svg>
